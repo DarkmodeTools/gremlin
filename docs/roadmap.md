@@ -173,6 +173,22 @@ client-profile work first, then prioritize this stage before M13 integrations.
 The goal is everyday use on desktop and mobile without switching VPNs or
 repeatedly authenticating through an external access portal.
 
+#### Architectural invariant — encryption by default
+
+Encryption is a foundational Gremlin security requirement, independent of deployment size or number of users. The investigation shall determine the appropriate encryption boundaries, key ownership and operational trade-offs, rather than whether encryption is necessary.
+
+Require encrypted external and inter-host transport, protected persistent
+storage (including database volumes and sensitive temporary data), and
+independently encrypted backups and exports with protected recovery keys.
+Application-level encryption and workspace-specific key isolation must be
+investigated even for the initial single-user deployment. Document any
+necessary plaintext processing, searchable embeddings, metadata and other
+residual exposure explicitly in the ADR; do not claim end-to-end encryption
+where server-side or provider-side plaintext access remains necessary.
+Audit the existing infrastructure rather than assuming these protections
+are already in place. Encryption complements, and never replaces,
+authorization, tenant isolation and tested recovery.
+
 #### Investigation and design gate
 
 - Review existing Prime API-key authentication, principal authorization,
