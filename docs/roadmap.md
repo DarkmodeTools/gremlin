@@ -166,6 +166,64 @@ policy, provenance, cost limits, and overrides. See the
 The external runner or shell owns container execution. Gremlin must not
 orchestrate Docker and must not receive access to the Docker socket.
 
+### M12A — Secure external access and everyday Puck use
+
+Status: proposed next stage, recorded 2026-12-02. Complete the bounded M12
+client-profile work first, then prioritize this stage before M13 integrations.
+The goal is everyday use on desktop and mobile without switching VPNs or
+repeatedly authenticating through an external access portal.
+
+#### Investigation and design gate
+
+- Review existing Prime API-key authentication, principal authorization,
+  Chat backend, client profiles and conversation persistence before designing
+  the public boundary.
+- Evaluate WebAuthn/passkeys, private enrollment, backup credentials and
+  recovery, persistent revocable server-side sessions, secure HttpOnly cookies,
+  session expiry/rotation, CSRF and origin validation.
+- Evaluate a same-origin backend-for-frontend with explicitly allowed routes.
+  Prefer extending the existing Chat backend if sufficient; a separate gateway
+  process requires a demonstrated need. Record the decision in an ADR.
+- Preserve Prime as the authorization authority. Human authentication must map
+  to an explicitly configured least-privilege client principal; never trust a
+  client-supplied identity or grant permissions from a profile. Keep Prime and
+  provider credentials server-side.
+- Threat-model stolen devices, session replay, XSS, CSRF, brute force, ingress
+  bypass, gateway compromise, prompt injection and sensitive data leakage.
+  Define pre-authentication rate limits, sanitized audit metadata and recovery.
+
+#### Candidate deployment
+
+Publish only the Puck web application and bounded interaction API over HTTPS
+through Cloudflare Tunnel, without Cloudflare Access authentication. Gremlin
+owns authentication and session management. Caddy and the private WireGuard
+network may carry internal traffic; Prime, database, MCP and administrative
+interfaces remain private. Cloudflare is a transport/perimeter dependency, not
+an identity authority. Its edge TLS termination permits access to plaintext;
+document this privacy trade-off, disable caching of sensitive responses and
+minimize logging. Evaluate direct HTTPS as an alternative before committing.
+
+#### Smallest useful vertical slice and acceptance
+
+- Install or open the same Puck PWA on desktop and iOS; no client VPN required.
+- Authenticate using the selected secure mechanism, retain sessions across
+  restarts, and demonstrate expiry, logout, remote revocation and recovery.
+- Continue the same persisted conversation across devices, stream responses
+  reliably through the ingress and verify canonical ingestion and memory recall.
+- Prove unauthenticated and unauthorized requests fail, including direct
+  endpoint access, cross-origin requests and attempts to reach private APIs.
+  Verify rate limiting, no-store responses and absence of secrets in client
+  bundles, logs and canonical history.
+- Obtain explicit operator approval before public exposure; document rollback
+  and verify the deployed boundary with synthetic data.
+- Begin daily dogfooding and use observed friction to prioritize subsequent
+  work. A suggested behavioral target is 30 days of regular desktop/mobile use,
+  not a substitute for security acceptance.
+
+Native clients, wearables, wake-word detection, generalized identity platforms
+and new external integrations are out of scope for this slice. The locked
+v0.1 specification and existing principal/API-key contract remain unchanged.
+
 ### M13 and later — Bounded integrations
 
 Add one vertical integration at a time. Candidate order:
