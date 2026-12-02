@@ -202,6 +202,27 @@ repeatedly authenticating through an external access portal.
   requirements; shared workspaces, invitations and multi-user implementation
   are deferred. The first vertical slice remains single-user, without
   hard-coding the operator as the only possible human identity.
+- Investigate workspace encryption and cryptographic isolation before locking
+  the authentication and ownership architecture. Evaluate unique workspace
+  data-encryption keys, authenticated envelope encryption, versioned keys and
+  user-bound key access/wrapping, including explicit membership and service
+  access policies. Keep authentication credentials distinct from encryption
+  keys; evaluate WebAuthn PRF only as an optional wrapping mechanism, subject
+  to compatibility and recovery requirements.
+  Compare disk encryption, server-managed keys, user-controlled temporary
+  unlocking and strict client-side end-to-end encryption against explicit
+  threats (database/backup theft, other tenants, infrastructure operators and
+  compromised application servers). Document the trust boundary and residual
+  exposure for each option, including plaintext sent to model providers and
+  ingress TLS termination. Assess background consolidation, embedding generation
+  and future missions when user keys are unavailable. Evaluate pgvector search
+  constraints and semantic leakage from embeddings, indexes, metadata and
+  provenance; text encryption alone is not complete workspace protection.
+  Cover canonical history, derived data, backups, exports, key storage,
+  rotation, revocation, recovery, migration and restore testing without losing
+  irreplaceable source history. Record the selected threat model and trade-offs
+  in an ADR before implementation. Encryption implementation is not committed
+  by this investigation; authorization and tenant isolation remain mandatory.
 - Threat-model stolen devices, session replay, XSS, CSRF, brute force, ingress
   bypass, gateway compromise, prompt injection and sensitive data leakage.
   Define pre-authentication rate limits, sanitized audit metadata and recovery.
