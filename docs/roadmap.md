@@ -189,6 +189,31 @@ Audit the existing infrastructure rather than assuming these protections
 are already in place. Encryption complements, and never replaces,
 authorization, tenant isolation and tested recovery.
 
+#### Architectural invariant — strong human authentication
+
+All human access to Gremlin requires strong, phishing-resistant multifactor authentication. Sensitive operations require fresh authentication. Authentication, session management and cryptographic key access shall remain distinct security boundaries.
+
+Prefer WebAuthn/passkeys with mandatory user verification, including
+verification of the authenticator's user-verification result server-side.
+Persistent, revocable sessions should permit everyday use without repeated
+authentication. Require fresh step-up authentication for credential enrollment,
+canonical history exports, membership changes, encryption key access changes
+and administrative device/session revocation. Ordinary logout must remain
+available without step-up authentication.
+
+Investigate multiple independent authenticators, including platform passkeys
+and hardware FIDO2 security keys, private initial enrollment and securely
+stored single-use recovery codes. Recovery must not silently downgrade the
+authentication assurance requirement or bypass cryptographic key protection.
+Account recovery and encryption key recovery are separate processes.
+Machine principals retain separately managed service credentials and
+least-privilege authorization rather than human MFA.
+
+The ADR must define enrollment, recovery, session lifetime and revocation,
+step-up freshness, authenticator compatibility and acceptance tests for
+missing user verification, replay, unauthorized enrollment and recovery
+abuse. The precise implementation remains subject to investigation.
+
 #### Investigation and design gate
 
 - Review existing Prime API-key authentication, principal authorization,
