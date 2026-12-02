@@ -188,6 +188,20 @@ repeatedly authenticating through an external access portal.
   to an explicitly configured least-privilege client principal; never trust a
   client-supplied identity or grant permissions from a profile. Keep Prime and
   provider credentials server-side.
+- Investigate multi-user readiness before locking the authentication design.
+  Distinguish human identities from client/agent principals and data ownership.
+  Evaluate a personal workspace/tenant boundary, explicit membership and
+  principal mapping, without assuming that namespaces alone provide isolation.
+  Audit the existing schema and all access paths: conversations, canonical
+  interactions/events, retrieval, consolidation context and evidence,
+  reconstruction, exports, operations and future missions. Compare shared
+  PostgreSQL with enforced tenant scoping (including row-level security as
+  defense in depth) against separate instances/databases. Document migration
+  of existing single-user history, isolation tests and recovery implications
+  in the ADR. Private-by-default ownership and explicit sharing are design
+  requirements; shared workspaces, invitations and multi-user implementation
+  are deferred. The first vertical slice remains single-user, without
+  hard-coding the operator as the only possible human identity.
 - Threat-model stolen devices, session replay, XSS, CSRF, brute force, ingress
   bypass, gateway compromise, prompt injection and sensitive data leakage.
   Define pre-authentication rate limits, sanitized audit metadata and recovery.
