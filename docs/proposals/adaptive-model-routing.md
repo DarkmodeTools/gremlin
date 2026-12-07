@@ -55,3 +55,67 @@ A Gremlin-owned deterministic classifier or lightweight model-based classifier m
 ## Boundaries and sequencing
 
 M12 describes policy/contracts first. Actual dispatch belongs to the relevant client or external Agent Runner; Gremlin Prime does not orchestrate containers or access Docker. Persistent Mission policy integration follows M14's durable state foundation. Scheduling discounted provider windows remains a separate later slice. Do not let this proposal displace M11 closeout or the planned memory-fidelity investigation.
+
+## Provider-first, sovereignty-aware routing (2026-12-07)
+
+Directional investigation prompted by Hetzner's managed inference API. Hosting
+Gremlin and hosting inference are independent decisions: a deployment at
+Bahnhof, Hetzner or on local hardware should be able to use any configured
+remote or local inference endpoint. Do not change the locked v0.1 specification.
+
+Proposed logical flow:
+
+    workload -> resolve policy -> filter eligible provider routes
+             -> select model/route pair -> provider adapter -> inference
+
+The provider router returns a set of eligible routes, not a prematurely
+selected provider. The model router ranks compatible pairs by capability,
+context, tool/structured-output support, availability, latency and effective
+cost. Explicit overrides, retries, escalation and fallback remain subject to
+the same policy. If no eligible route exists, fail visibly or defer eligible
+background work; never silently weaken policy.
+
+A route is more than an API brand. Distinguish the gateway (including an
+aggregator), actual inference operator and underlying infrastructure operator.
+European processing residency does not imply European ownership, jurisdiction
+or independence from US hyperscalers. Investigate configurable, composable
+constraints for processing regions, operator jurisdictions, infrastructure
+dependencies, retention, training use, direct versus aggregated access and
+optionally open-weight models. Treat unknown or stale metadata as unknown;
+reject it where a strict policy requires verified properties. Record evidence
+and verification dates for claims. An aggregator's downstream route must be
+constrained as well as its gateway; if it cannot guarantee the required route,
+it is ineligible. Zero retention is not confidential computing.
+
+Keep a small configurable provider registry and reuse existing consolidation
+and embedding abstractions where practical. Keep credentials server-side and
+out of telemetry, prompts and canonical history. Policy is enforced by trusted
+application code before any external dispatch, not by the model. Existing
+principal/namespace authorization remains independent and unchanged.
+
+Start with OpenRouter (aggregated access, consolidated billing) and Hetzner
+(direct access) as candidate reference implementations, subject to verification
+of current terms, API compatibility and capabilities. Other European providers
+and local inference are future options, not required integrations. Support many
+providers, operate few: each additional account should justify its billing,
+credential and operational overhead with a concrete benefit.
+
+Reuse existing provider history and cost accounting; investigate whether gateway,
+actual operator, route and policy revision are already represented before
+extending the schema. Preserve reported versus estimated/unknown cost and
+provider-specific discounts, including the separate off-peak scheduling
+proposal. Do not introduce a new billing subsystem or require account-balance
+APIs. Record routing decisions and actual execution metadata without prompt
+content or credentials; distinguish intended routes from verified execution.
+
+Embedding routing must preserve model/vector-space compatibility. Changing
+embedding models requires the existing staged regeneration and validation
+process, not ordinary per-request fallback.
+
+Before implementation, verify provider claims and benchmark a bounded workload
+for quality, latency, structured output, tool calling and cost. Demonstrate
+policy rejection before network dispatch, safe handling of unknown metadata,
+and no policy bypass through overrides or fallback. This is a directional
+extension of M12, not an implementation commitment or a change to current
+milestone ordering. The existing OpenRouter experiment remains useful within
+eligible routes; evaluate sequencing when the investigation becomes active.
