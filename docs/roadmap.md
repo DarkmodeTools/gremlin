@@ -126,6 +126,17 @@ M9 and M10 are the committed v0.2 sequence.
 These stages are intentionally not locked until M8 through M10 have produced
 real operational experience.
 
+### Memory quality — consolidation and retrieval follow-up
+
+Status: directional; extends M9/M10 without reopening accepted milestones.
+
+Establish retrieval and memory-fidelity benchmarks, then evaluate versioned
+memory importance, freshness, deterministic hybrid ranking and validated
+feedback within the existing consolidation workflow. Preserve canonical
+evidence, rebuildability and authorization. See the
+[memory weighting and retrieval proposal](proposals/memory-weighting-and-retrieval.md).
+No implementation order or release scope is committed.
+
 ### M11 — Operations and observability
 
 Status: bounded scope accepted for closeout on 2026-11-17; final PR #21
