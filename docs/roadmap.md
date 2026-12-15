@@ -163,6 +163,13 @@ routing backend against a fixed Balanced baseline; preserve Gremlin-owned
 policy, provenance, cost limits, and overrides. See the
 [adaptive model-routing proposal](proposals/adaptive-model-routing.md).
 
+Investigate sovereignty-aware provider routing before model selection: filter
+eligible inference routes by workload policy, then rank compatible model/route
+pairs. Evaluate OpenRouter and Hetzner as initial candidates, reuse existing
+cost accounting, and preserve deployment independence. See the provider-first
+section of the [adaptive model-routing proposal](proposals/adaptive-model-routing.md).
+This is directional only and does not change M12's execution scope.
+
 The external runner or shell owns container execution. Gremlin must not
 orchestrate Docker and must not receive access to the Docker socket.
 
