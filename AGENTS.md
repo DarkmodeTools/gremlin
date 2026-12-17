@@ -1,4 +1,124 @@
-AGENTS.md — Gremlin
+# Agent instructions
+
+## Engineering principles
+
+- YAGNI: implement only requirements needed by the current milestone. No speculative features or extension points.
+- KISS: prefer straightforward, readable solutions and small, focused changes.
+- Prefer the language's standard library and native platform APIs before adding dependencies. Justify each new dependency.
+- No obtuse abstractions: introduce an abstraction only when concrete use cases demonstrate its value. Prefer explicit control flow and descriptive names.
+- Keep responsibilities narrow; test observable behavior and document important tradeoffs.
+
+## Development workflow
+
+- Work in small, independently reviewable slices.
+- Run applicable formatters, linters and tests before committing.
+- Report checks that could not be run; never claim unverified success.
+- Keep documentation current; do not weaken acceptance checks to pass CI.
+
+## Testing and quality assurance
+
+- All new and modified code must be covered by meaningful automated tests appropriate to its behavior and risk. Testing is part of the definition of done.
+- Write unit tests for isolated logic, including relevant edge cases and failure paths.
+- Write integration tests where components, services, persistence or external interfaces interact.
+- Add regression tests for bug fixes wherever applicable; demonstrate the original failure before the fix when practical.
+- Use Playwright for end-to-end tests when browser-based user journeys require validation. Prioritize critical workflows over exhaustive UI coverage.
+- Prefer deterministic tests of observable behavior over implementation details. Avoid unnecessary mocks, brittle tests and arbitrary coverage targets.
+- Run relevant tests before committing and keep applicable CI test gates enabled. Explicitly report any tests that cannot be executed or justified exceptions; never claim unverified success.
+
+## Code quality and architecture
+
+- Follow DRY where duplication represents the same knowledge or business rule. Do not introduce abstractions merely to eliminate similar-looking code.
+- Maintain clear separation of concerns and well-defined responsibilities.
+- Prefer composition over inheritance where appropriate.
+- Handle errors explicitly. Never silently swallow failures.
+- Prefer immutable data where practical and minimise shared mutable state.
+- Comments should explain intent, constraints and reasoning rather than restate the code.
+- Avoid premature optimisation. Measure before introducing complexity for performance reasons.
+
+## Security and dependency management
+
+- Design for security and privacy by default.
+- Follow the principle of least privilege.
+- Never commit secrets, credentials or sensitive personal information.
+- Validate untrusted input at system boundaries.
+- Never disable security controls to work around implementation problems.
+- Evaluate dependencies for necessity, maintenance status, security and licence compatibility.
+- Avoid unnecessary collection, retention or transmission of user data.
+
+## Change management
+
+- Stay within the agreed scope of the task.
+- Do not introduce unrelated refactoring or formatting changes.
+- Do not silently change public contracts, APIs or established behaviour.
+- Document breaking changes and provide migration guidance where applicable.
+- Preserve existing functionality unless its removal is explicitly requested.
+- Remove obsolete code rather than leaving commented-out implementations.
+- When requirements are ambiguous and the decision has significant consequences, request clarification rather than inventing requirements.
+
+## Documentation and observability
+
+- Keep documentation, architecture descriptions and implementation aligned.
+- Document significant architectural decisions and their rationale.
+- Provide actionable error messages with sufficient diagnostic context.
+- Use appropriate structured logging where applicable.
+- Never expose secrets or sensitive information through logs or error messages.
+
+## Definition of done
+
+A change is complete when:
+
+- The agreed requirements are implemented.
+- Applicable formatting, linting, compilation and tests pass.
+- Relevant documentation is updated.
+- Security and compatibility implications have been considered.
+- No unrelated changes have been introduced.
+- Known limitations, assumptions and unverified checks are explicitly reported.
+
+## Gremlin monorepo
+
+The shared guidance above comes from [DarkmodeTools engineering standards](https://github.com/DarkmodeTools/engineering-standards/blob/main/AGENTS.md).
+Keep the copy local and review upstream changes alongside the language templates.
+The locked specification and Gremlin safeguards below govern project scope.
+
+Apply the shared principles across all languages. Run checks for each affected
+component and its consumers. For API, schema or serialization changes, test both
+sides of the contract, including incompatible inputs. Keep toolchains and
+lockfiles scoped to their owning workspaces.
+
+### TypeScript and JavaScript
+
+- Follow section 17 below. Avoid unsafe assertions and give public boundaries explicit types.
+- Use the Node.js range and pnpm version in the root package.json. Commit pnpm-lock.yaml with dependency changes. CI uses `pnpm install --frozen-lockfile`.
+- Run `pnpm typecheck`, `pnpm test` and `pnpm build` from the repository root. Run package-specific formatting and lint scripts where defined.
+
+### PostgreSQL and pgvector
+
+- Follow section 13 for migrations. Verify changes against a clean database and the upgrade path from the previous schema.
+- For persistence changes, point DATABASE_URL at an isolated PostgreSQL test database with pgvector available. Run `pnpm migrate` followed by `pnpm --filter @gremlin/prime test:integration`. Verify authorization and provenance where affected.
+
+### Containers and automation
+
+- Validate Compose changes with `docker compose config --quiet`. Exercise the CI build and health checks in an isolated Compose project for changes to images or startup behavior.
+- Keep workflow permissions minimal and exercise affected CI jobs. Keep credentials out of diagnostics.
+
+### Rust components, when present
+
+For Rust source changes, run these commands from each affected Cargo workspace
+root before committing or pushing. Always run rustfmt itself before checking.
+
+```sh
+cargo fmt --all
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+```
+
+Keep tracked Cargo.lock files in sync with dependency changes. If the toolchain
+is unavailable, report missing checks and verify formatting before merge.
+For additional languages, document the component's actual commands alongside
+its manifest when introduced.
+
+## Gremlin-specific safeguards
 
 ## Canonical specification
 
